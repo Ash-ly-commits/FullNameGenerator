@@ -3,19 +3,14 @@ import java.util.*;
 
 public class FullNameApplication {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
         System.out.print("Please enter your name\nFirst name: ");
-        String first = scanner.nextLine();
-        first = first.trim();
+        String first = nameParts();
         System.out.print("Middle name (if applicable, if not press enter to continue): ");
-        String mid = scanner.nextLine();
-        mid = mid.trim();
+        String mid = nameParts();
         System.out.print("Suffix (if applicable, if not press enter to continue): ");
-        String suffix = scanner.nextLine();
-        suffix = suffix.trim();
+        String suffix = nameParts();
         System.out.print("Last name: ");
-        String last = scanner.nextLine();
-        last = last.trim();
+        String last = nameParts();
 
         String fullName = first + " " + last;
         if (!(mid.isEmpty())){
@@ -25,5 +20,11 @@ public class FullNameApplication {
             fullName = fullName + ", " + suffix; }
 
         System.out.print(fullName);
+    }
+    public static String nameParts(){
+        Scanner scanner = new Scanner(System.in);
+        String str = scanner.nextLine();
+        str = str.trim();
+        return str;
     }
 }
